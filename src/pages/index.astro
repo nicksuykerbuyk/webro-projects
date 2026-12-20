@@ -115,7 +115,7 @@ const url = (slug: string) => `/diensten/${slug}/`;
   </section>
 
   <section class="wesley">
-    <Picture src={wesley} alt={`${site.owner}, zaakvoerder van WEBRO Projects`} widths={[640, 1024, 1600]} sizes="(max-width: 800px) 100vw, 50vw" formats={['avif', 'webp']} class="wesley__img" />
+    <Picture src={wesley} alt={`${site.owner}, zaakvoerder van WEBRO Projects`} widths={[640, 960, wesley.width]} sizes="(max-width: 800px) 100vw, 50vw" formats={['avif', 'webp']} class="wesley__img" />
     <div class="wesley__tekst stack">
       <span class="lijntje" aria-hidden="true"></span>
       <h2>Mijn naam is {site.owner}</h2>
@@ -196,13 +196,15 @@ const url = (slug: string) => `/diensten/${slug}/`;
   .midden { text-align: center; max-width: 44rem; margin-inline: auto; }
 
   .wesley { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-primary); color: var(--color-primary-contrast); }
-  .wesley :global(.wesley__img) { width: 100%; height: 100%; object-fit: cover; object-position: left center; min-height: 22rem; }
+  .wesley > :global(picture) { display: block; }
+  .wesley :global(.wesley__img) { width: 100%; height: 100%; object-fit: cover; object-position: center; min-height: 22rem; }
   .wesley__tekst { padding: var(--space-xl) var(--gutter); max-width: 36rem; align-self: center; }
   .wesley h2 { color: inherit; }
   .lijntje { display: block; width: 4.5rem; height: 2px; background: var(--color-accent); }
   @media (max-width: 800px) {
     .wesley { grid-template-columns: 1fr; }
-    .wesley :global(.wesley__img) { min-height: 0; aspect-ratio: 4 / 3; }
+    /* Op gsm de volledige foto tonen (spiegel met Wesley in het midden), niets wegsnijden */
+    .wesley :global(.wesley__img) { min-height: 0; height: auto; }
   }
 
   .meer { margin-top: var(--space-m); text-align: center; }
