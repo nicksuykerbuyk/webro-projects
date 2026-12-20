@@ -3,3 +3,18 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Overzet van de vorige WordPress-site (Themify)
+/home/ / 301
+/over-mij /over-mij/ 301
+/diensten /diensten/ 301
+/realisaties /realisaties/ 301
+/contact /contact/ 301
+/privacybeleid/ /privacy/ 301
+/privacybeleid /privacy/ 301
+/cookie-policy-eu/ /privacy/ 301
+/cookie-policy-eu /privacy/ 301
+/diensten/feed/ /diensten/ 301
+/feed/ / 301
+/comments/feed/ / 301
+/wp-sitemap.xml /sitemap-index.xml 301

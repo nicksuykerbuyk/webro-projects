@@ -9,17 +9,21 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #171515; /* bijna zwart, header en footer */
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #3aaa35; /* WEBRO-groen */
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
+  --color-text: #000000;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #f4f4f4;
+  --color-border: #e3e3e3;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
+  /* Donkere waas over foto's (paginakoppen) */
+  --color-overlay: rgb(0 0 0 / 0.55);
+  /* Accent iets donkerder voor tekstlinks op wit (beter contrast) */
+  --color-link: #2a8a26;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
@@ -49,7 +53,7 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: var(--radius-s);
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 

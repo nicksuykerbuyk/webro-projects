@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import kop from '../assets/fotos/tuin-gazon.jpg';
+import f1 from '../assets/fotos/haag.jpg';
+import f2 from '../assets/fotos/graszoden.jpg';
+import f3 from '../assets/fotos/haag-snoeien.jpg';
+import f4 from '../assets/fotos/tuinhuis.jpg';
+import f5 from '../assets/fotos/voor-na-tuinpad-2.jpg';
+import f6 from '../assets/fotos/tuinpad-bladeren.jpg';
+import f7 from '../assets/fotos/dakgoot.jpg';
+import f8 from '../assets/fotos/tuin-kruiwagen-2.jpg';
+
+const fotos = [
+  { src: f1, alt: 'Pas gesnoeide haag langs een gazon' },
+  { src: f2, alt: 'Wesley aan het werk in een tuin' },
+  { src: f3, alt: 'Een haag snoeien, voor en na' },
+  { src: f4, alt: 'Een oud tuinhuis weggehaald, voor en na' },
+  { src: f5, alt: 'Voor en na van een smalle tuinstrook met nieuw gras' },
+  { src: f6, alt: 'Tuinpad bedekt met herfstbladeren tussen de struiken' },
+  { src: f7, alt: 'Dakgoot vol bladeren en mos' },
+  { src: f8, alt: 'Tuin met een kruiwagen tussen de bomen' },
+];
+---
+
+<BaseLayout title="Realisaties" description="Bekijk enkele recente realisaties van WEBRO Projects: tuinaanleg, tuinonderhoud, snoeiwerk en meer.">
+  <PageHero title="Realisaties" intro="Bekijk enkele van mijn recente realisaties." image={kop} />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">Foto's</h2>
+      <Gallery images={fotos} />
+    </div>
+  </section>
+</BaseLayout>

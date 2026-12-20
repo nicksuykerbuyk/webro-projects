@@ -9,13 +9,15 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Zichtbaar veld 'Onderwerp' in plaats van een vast onderwerp */
+  showSubject?: boolean;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { subject = 'Nieuwe aanvraag via de website', showPhone = true, showSubject = false } = Astro.props;
 ---
 
 <form class="contact-form" method="post" action="/api/contact" novalidate>
-  <input type="hidden" name="subject" value={subject} />
+  {!showSubject && <input type="hidden" name="subject" value={subject} />}
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
   <!-- Honeypot: onzichtbaar voor mensen, bots vullen het in -->
@@ -38,6 +40,13 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     <label>
       <span>Telefoonnummer</span>
       <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+    </label>
+  )}
+
+  {showSubject && (
+    <label>
+      <span>Onderwerp *</span>
+      <input type="text" name="subject" required maxlength="150" />
     </label>
   )}
 

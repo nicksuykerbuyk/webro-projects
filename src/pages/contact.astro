@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+import kop from '../assets/fotos/tuin-poort.jpg';
+
+const { contact } = site;
+const tel = contact.phone.replace(/[^+\d]/g, '');
+---
+
+<BaseLayout title="Contact" description={`Contacteer ${site.owner} van ${site.name}: bel ${contact.phone} of stuur een bericht via het formulier.`}>
+  <PageHero
+    title="Contact"
+    intro="Weet je niet zeker of en hoe ik je kan helpen? Bel me of stuur een bericht, en ik geef je graag meer informatie."
+    image={kop}
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="stack">
+        <h2>Contacteer mij</h2>
+        <p>Bel me of stuur een bericht voor meer informatie. Ik help je graag verder!</p>
+        <div class="stack" style="--stack-space: var(--space-s)">
+          <h3>Info</h3>
+          <span class="lijntje" aria-hidden="true"></span>
+          <ul class="gegevens">
+            <li><span class="gegevens__label">Naam</span>{site.owner}</li>
+            <li><span class="gegevens__label">Telefoon</span><a href={`tel:${tel}`}>{contact.phone}</a></li>
+            <li><span class="gegevens__label">E-mail</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+            <li><span class="gegevens__label">Btw</span>{contact.vat}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact__form">
+        <ContactForm subject="Nieuw bericht via webroprojects.be" showPhone={false} showSubject />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: center; }
+  .contact h3 { font-size: var(--text-m); }
+  .lijntje { display: block; width: 3rem; height: 2px; background: var(--color-accent); }
+  .gegevens { list-style: none; padding: 0; display: grid; gap: var(--space-s); }
+  .gegevens li { display: grid; }
+  .gegevens__label { font-size: var(--text-s); color: var(--color-text-muted); }
+  .gegevens a { color: inherit; }
+  .gegevens a:hover { color: var(--color-link); }
+  .contact__form { background: var(--color-bg-alt); padding: var(--space-l); border-radius: var(--radius-s); }
+  @media (max-width: 600px) { .contact__form { padding: var(--space-m); } }
+</style>

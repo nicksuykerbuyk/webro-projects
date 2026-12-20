@@ -1,20 +1,223 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import DienstenGrid from '../components/DienstenGrid.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site } from '../site.config';
+
+import hero1 from '../assets/fotos/tuin-gazon.jpg';
+import hero2 from '../assets/fotos/tuin-kruiwagen.jpg';
+import vijver from '../assets/fotos/terradec-vijver.jpg';
+import voorNa from '../assets/fotos/voor-na-tuinpad.jpg';
+import wesley from '../assets/fotos/wesley.jpg';
+import f1 from '../assets/fotos/voor-na-tuinpad-2.jpg';
+import f2 from '../assets/fotos/tuinhuis.jpg';
+import f3 from '../assets/fotos/haag-snoeien.jpg';
+import f4 from '../assets/fotos/graszoden.jpg';
+import f5 from '../assets/fotos/haag.jpg';
+import f6 from '../assets/fotos/collage-gazon.jpg';
+import f7 from '../assets/fotos/gazon-aanleg.jpg';
+import f8 from '../assets/fotos/beplanting.jpg';
+import f9 from '../assets/fotos/graszoden-leggen.jpg';
+import f10 from '../assets/fotos/terradec-oprit.jpg';
+
+const galerij = [
+  { src: f1, alt: 'Voor en na van een smalle tuinstrook met nieuw gras' },
+  { src: f2, alt: 'Een oud tuinhuis weggehaald, voor en na' },
+  { src: f3, alt: 'Een haag snoeien, voor en na' },
+  { src: f4, alt: 'Wesley aan het werk in een tuin' },
+  { src: f5, alt: 'Pas gesnoeide haag langs een gazon' },
+  { src: f6, alt: 'Voor en na van een tuin met een nieuw gazon' },
+  { src: f7, alt: 'Pas aangelegd gazon naast een terras' },
+  { src: f8, alt: 'Nieuw aangeplante border met haag en struiken' },
+  { src: f9, alt: 'Wesley legt graszoden in een tuin' },
+  { src: f10, alt: 'Toegang tot een gebouw met kasseien en vlakken in gele Terradec' },
+];
+
+const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order);
+const url = (slug: string) => `/diensten/${slug}/`;
+// noindex op deze pagina blijft staan tot de site live gaat.
 ---
 
 <BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+  <section class="hero">
+    <div class="hero__slides" aria-hidden="true">
+      <Picture src={hero1} alt="" widths={[640, 1024, hero1.width]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="hero__img" />
+      <Picture src={hero2} alt="" widths={[640, 1024, hero2.width]} sizes="100vw" formats={['avif', 'webp']} class="hero__img hero__img--2" />
+    </div>
+    <div class="container hero__inner stack">
+      <h1>Welkom bij WEBRO Projects</h1>
+      <p>
+        U kan bij mij terecht voor allerhande problemen. Ik ben gespecialiseerd in tuinaanleg- en onderhoud, algemene
+        karweiwerken, kleine graafwerken en wespen / hoornaarsbestrijding. Stuur gerust een berichtje voor meer informatie!
+      </p>
+      <p><a class="btn btn--primary" href="/contact/">Contact opnemen</a></p>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section">
+    <div class="container duo">
+      <Picture src={vijver} alt="Vijver met waterval en een terras in gele Terradec" widths={[480, 720, 1080]} sizes="(max-width: 800px) 100vw, 580px" formats={['avif', 'webp']} class="duo__img" />
+      <div class="stack">
+        <h2>Jouw vakman voor tuinaanleg en tuinonderhoud</h2>
+        <div class="prose">
+          <p>
+            Voor de <a href={url('tuinaanleg-en-onderhoud')}>aanleg of heraanleg van uw tuin</a> bent u bij mij aan het juiste adres.
+            Voor een complete transformatie of een frisse update, ik help graag uw wensen om te zetten in een prachtig eindresultaat.
+          </p>
+          <p>
+            Daarnaast sta ik klaar voor al het <a href={url('tuinaanleg-en-onderhoud')}>onderhoud</a> dat moet gebeuren in uw tuin,
+            zoals het snoeien van planten, bemesten, en het winterklaar maken van uw tuin. Ook voor het maaien van gras en ander
+            regelmatig onderhoud kunt u op mij rekenen. Zo blijft uw tuin het hele jaar door in topconditie, zonder dat u zich
+            zorgen hoeft te maken over het onderhoud.
+          </p>
+          <p>Kortom: voor álles wat er in je tuin moet gebeuren, kan je bij mij terecht.</p>
+        </div>
+        <p><a class="btn btn--primary" href="/diensten/">Bekijk alle diensten</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container duo duo--omgekeerd">
+      <div class="stack">
+        <h2>Ook hiervoor kan je op mij rekenen</h2>
+        <div class="prose">
+          <p>
+            Naast tuinwerken kunt u ook bij mij terecht voor <a href={url('algemene-karweiwerken')}>algemene karweiwerken</a> rond en
+            in uw woning. Denk hierbij aan kleine herstellingen, opruimwerken en diverse praktische klussen die u liever uit handen geeft.
+          </p>
+          <p>
+            Ook voor <a href={url('kleine-graafwerken')}>kleine graafwerken</a>, zoals het uitgraven van sleuven, funderingen voor
+            tuinconstructies of voorbereidende werken, lever ik zorgvuldig en efficiënt werk op maat van uw project.
+          </p>
+          <p>
+            Verder bied ik ook <a href={url('wespen-en-hoornaarsbestrijding')}>professionele bestrijding van wespen en hoornaars</a> aan,
+            met oog voor veiligheid en een doeltreffende aanpak. Zo hoeft u geen risico’s te nemen en bent u snel verlost van overlast.
+            Met één aanspreekpunt voor zowel tuin, onderhoud als karweiwerken heeft u altijd een betrouwbare oplossing binnen handbereik.
+          </p>
+        </div>
+        <p><a class="btn btn--primary" href="/diensten/">Bekijk alle diensten</a></p>
+      </div>
+      <Picture src={voorNa} alt="Voor en na van een smalle tuinstrook met nieuw gras" widths={[480, 720, voorNa.width]} sizes="(max-width: 800px) 100vw, 580px" formats={['avif', 'webp']} class="duo__img duo__img--staand" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <div class="midden stack" style="--stack-space: var(--space-s)">
+        <h2>Waarmee kan ik u van dienst zijn?</h2>
+        <p>Bekijk hieronder waarin ik ben gespecialiseerd. Wil je graag meer informatie? Neem dan gerust contact met mij op.</p>
+      </div>
+      <DienstenGrid />
+    </div>
+  </section>
+
+  <section class="wesley">
+    <Picture src={wesley} alt={`${site.owner}, zaakvoerder van WEBRO Projects`} widths={[640, 1024, 1600]} sizes="(max-width: 800px) 100vw, 50vw" formats={['avif', 'webp']} class="wesley__img" />
+    <div class="wesley__tekst stack">
+      <span class="lijntje" aria-hidden="true"></span>
+      <h2>Mijn naam is {site.owner}</h2>
+      <p>
+        Ik heb in mijn leven nog nooit kunnen stilzitten. Het liefst ben ik met mijn handen bezig, en daarom begon ik reeds
+        op jonge leeftijd allerhande klusjes op te lossen. Ik noem mij een allround dienstverlener en ben daarnaast
+        gespecialiseerd in tuinaanleg en -onderhoud, algemene karweiwerken, kleine graafwerken en wespen- en hoornaarsbestrijding.
+      </p>
+      <p><a class="btn btn--primary" href="/over-mij/">Meer over mij</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">Enkele realisaties</h2>
+      <Gallery images={galerij} />
+      <p class="meer"><a href="/realisaties/">Bekijk meer realisaties</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <div class="stack" style="--stack-space: var(--space-xs)">
+        <p class="eyebrow">Diensten</p>
+        <h2>Mijn specialisaties</h2>
+      </div>
+      <ol class="specialisaties">
+        {diensten.map((d, i) => (
+          <li>
+            <span class="specialisaties__nr">{String(i + 1).padStart(2, '0')}.</span>
+            <h3><a href={url(d.id)}>{d.data.title}</a></h3>
+            <p>{d.data.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Hero: twee foto's die traag in elkaar overvloeien en inzoomen, zoals op de vorige site */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    color: var(--color-primary-contrast);
+    min-height: min(85svh, 46rem);
+    display: flex; align-items: center;
+    padding-block: var(--space-xl);
+  }
+  .hero__slides { position: absolute; inset: 0; z-index: -2; }
+  .hero__slides :global(.hero__img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    animation: hero-zoom 16s ease-out infinite alternate;
+  }
+  .hero__slides :global(.hero__img--2) { animation: hero-zoom 16s ease-out infinite alternate, hero-fade 16s ease-in-out infinite; opacity: 0; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg, var(--color-primary) 0%, var(--color-overlay) 50%, transparent 100%);
+  }
+  .hero__inner > * { max-width: 36rem; }
+  .hero__inner > h1 { max-width: 44rem; }
+  .hero h1 { font-size: var(--text-hero); color: inherit; }
+  @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes hero-fade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slides :global(.hero__img) { animation: none; }
+    .hero__slides :global(.hero__img--2) { display: none; }
+  }
+
+  .duo { display: grid; gap: var(--space-l); align-items: center; grid-template-columns: 1fr 1fr; }
+  .duo :global(.duo__img) { width: 100%; height: auto; border-radius: var(--radius-s); }
+  .duo :global(.duo__img--staand) { max-height: 38rem; width: auto; justify-self: center; }
+  @media (max-width: 800px) {
+    .duo { grid-template-columns: 1fr; }
+    .duo--omgekeerd > :global(picture) { order: -1; }
+    .duo :global(.duo__img--staand) { max-height: 28rem; }
+  }
+
+  .midden { text-align: center; max-width: 44rem; margin-inline: auto; }
+
+  .wesley { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-primary); color: var(--color-primary-contrast); }
+  .wesley :global(.wesley__img) { width: 100%; height: 100%; object-fit: cover; object-position: left center; min-height: 22rem; }
+  .wesley__tekst { padding: var(--space-xl) var(--gutter); max-width: 36rem; align-self: center; }
+  .wesley h2 { color: inherit; }
+  .lijntje { display: block; width: 4.5rem; height: 2px; background: var(--color-accent); }
+  @media (max-width: 800px) {
+    .wesley { grid-template-columns: 1fr; }
+    .wesley :global(.wesley__img) { min-height: 0; aspect-ratio: 4 / 3; }
+  }
+
+  .meer { margin-top: var(--space-m); text-align: center; }
+  .meer a { color: var(--color-link); font-weight: 600; }
+
+  .specialisaties {
+    list-style: none; padding: 0;
+    display: grid; gap: var(--space-l) var(--space-xl);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .specialisaties li { display: grid; gap: var(--space-xs); align-content: start; }
+  .specialisaties__nr { color: var(--color-text-muted); }
+  .specialisaties h3 { font-size: var(--text-m); padding-bottom: var(--space-xs); position: relative; }
+  .specialisaties h3::after { content: ''; position: absolute; left: 0; bottom: 0; width: 4.5rem; height: 2px; background: var(--color-primary); }
+  .specialisaties h3 a { color: inherit; text-decoration: none; }
+  .specialisaties h3 a:hover { color: var(--color-link); }
+  .specialisaties p { font-size: var(--text-s); }
+</style>

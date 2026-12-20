@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/sections/Gallery.astro';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const diensten = await getCollection('diensten');
+  return diensten.map((d) => ({ params: { slug: d.id }, props: { dienst: d } }));
+}
+
+const { dienst } = Astro.props;
+const { Content } = await render(dienst);
+const d = dienst.data;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.title,
+  description: d.summary,
+  provider: { '@type': 'LocalBusiness', name: site.name, url: site.url },
+};
+---
+
+<BaseLayout title={d.seoTitle ?? d.title} description={d.summary} schema={schema}>
+  <PageHero title={d.title} intro={d.headline} image={d.image} />
+
+  <section class="section">
+    <div class="container container--narrow prose">
+      <Content />
+      <p class="dienst-actie"><a class="btn btn--primary" href="/contact/">Contact opnemen</a></p>
+    </div>
+  </section>
+
+  {d.gallery.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="sr-only">Foto's</h2>
+        <Gallery images={d.gallery} />
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .dienst-actie { margin-top: var(--space-l); }
+</style>

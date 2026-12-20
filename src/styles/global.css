@@ -46,6 +46,8 @@ a:hover { color: var(--color-accent); }
 .prose h2, .prose h3 { margin-top: 1.6em; }
 .prose ul, .prose ol { padding-left: 1.25em; }
 .prose li + li { margin-top: 0.35em; }
+.prose a { color: var(--color-link); }
+.prose a:hover { color: var(--color-accent); }
 
 /* Layout-hulpklassen */
 .container { width: min(100% - 2 * var(--gutter), var(--container-width)); margin-inline: auto; }
@@ -68,7 +70,7 @@ a:hover { color: var(--color-accent); }
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
-.btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); color: var(--color-accent-contrast); }
+.btn--primary:hover { background: var(--color-primary); color: var(--color-primary-contrast); }
 .btn--outline { border-color: currentColor; color: inherit; background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 

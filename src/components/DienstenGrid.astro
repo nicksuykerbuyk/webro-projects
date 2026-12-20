@@ -1,0 +1,55 @@
+---
+/**
+ * Overzicht van de diensten als foto-kaarten (homepage en diensten-pagina).
+ */
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul class="diensten-grid">
+  {diensten.map((d) => (
+    <li>
+      <a class="dienst-kaart" href={`/diensten/${d.id}/`}>
+        <Picture
+          src={d.data.image}
+          alt={d.data.imageAlt}
+          widths={[360, 540, 720].filter((w) => w <= d.data.image.width)}
+          sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 380px"
+          formats={['avif', 'webp']}
+          class="dienst-kaart__img"
+        />
+        <span class="dienst-kaart__label">
+          <span class="dienst-kaart__titel">{d.data.title}</span>
+          <span class="dienst-kaart__meer">Meer lezen</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .diensten-grid {
+    list-style: none; padding: 0;
+    display: grid; gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .dienst-kaart {
+    position: relative; display: block; aspect-ratio: 13 / 12; overflow: hidden;
+    border-radius: var(--radius-s); text-decoration: none; color: var(--color-text);
+  }
+  .dienst-kaart :global(picture) { display: block; height: 100%; }
+  .dienst-kaart :global(.dienst-kaart__img) {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+  }
+  .dienst-kaart:hover :global(.dienst-kaart__img) { transform: scale(1.04); }
+  .dienst-kaart__label {
+    position: absolute; left: var(--space-s); right: var(--space-l); bottom: var(--space-s);
+    background: var(--color-bg); padding: var(--space-xs) var(--space-s);
+    display: grid; gap: 0.15em;
+  }
+  .dienst-kaart__titel { font-weight: 700; line-height: 1.25; }
+  .dienst-kaart__meer { color: var(--color-link); font-weight: 600; font-size: var(--text-s); }
+  .dienst-kaart:hover .dienst-kaart__meer, .dienst-kaart:focus-visible .dienst-kaart__meer { text-decoration: underline; }
+</style>

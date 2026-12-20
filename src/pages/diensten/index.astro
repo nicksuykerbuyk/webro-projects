@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import DienstenGrid from '../../components/DienstenGrid.astro';
+import kop from '../../assets/fotos/tuin-kruiwagen.jpg';
+---
+
+<BaseLayout title="Diensten" description="Tuinaanleg en -onderhoud, algemene karweiwerken, kleine graafwerken en wespen- en hoornaarsbestrijding: bekijk waarmee WEBRO Projects u kan helpen.">
+  <PageHero title="Diensten" image={kop} />
+
+  <section class="section">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <div class="intro stack" style="--stack-space: var(--space-s)">
+        <h2>Hoe kan ik u van dienst zijn</h2>
+        <p>Ik ben gespecialiseerd in onderstaande diensten. Geef me een seintje als ik u ergens mee kan helpen.</p>
+      </div>
+      <DienstenGrid />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { text-align: center; max-width: 44rem; margin-inline: auto; }
+</style>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site } from '../site.config';
+import kop from '../assets/fotos/tuin-gazon.jpg';
+import pad from '../assets/fotos/tuin-pad.jpg';
+
+const d = Object.fromEntries((await getCollection('diensten')).map((x) => [x.id, `/diensten/${x.id}/`]));
+---
+
+<BaseLayout title="Over mij" description={`${site.owner} van ${site.name}: allround dienstverlener, gespecialiseerd in tuinaanleg, tuinonderhoud, karweiwerken, kleine graafwerken en wespenbestrijding.`}>
+  <PageHero
+    title="Over mij"
+    intro="Ik heb in mijn leven nog nooit kunnen stilzitten. Bel mij of stuur een berichtje als ik je ergens mee kan helpen!"
+    image={kop}
+  />
+
+  <section class="section">
+    <div class="container duo">
+      <div class="stack">
+        <h2>Ik kan niet stilzitten en werk graag met mijn handen</h2>
+        <div class="prose">
+          <p>
+            Het liefst ben ik met mijn handen bezig, en daarom begon ik reeds op jonge leeftijd allerhande klusjes op te lossen.
+            Ik noem mij een <strong>allround dienstverlener</strong>. Door de jaren heen heb ik ervaring opgedaan en heb ik mezelf
+            gespecialiseerd in volgende diensten:
+          </p>
+          <ul>
+            <li><a href={d['tuinaanleg-en-onderhoud']}>Tuinaanleg</a></li>
+            <li><a href={d['tuinaanleg-en-onderhoud']}>Tuinonderhoud</a></li>
+            <li><a href={d['algemene-karweiwerken']}>Algemene karweiwerken</a></li>
+            <li><a href={d['kleine-graafwerken']}>Kleine graafwerken</a></li>
+            <li><a href={d['wespen-en-hoornaarsbestrijding']}>Wespen- en hoornaarsbestrijding</a></li>
+          </ul>
+          <p>Aarzel niet om mij te contacteren als ik u ergens mee kan helpen.</p>
+        </div>
+        <p><a class="btn btn--primary" href="/contact/">Contact opnemen</a></p>
+      </div>
+      <Picture src={pad} alt="Tuinpad onder een pergola met rozen" widths={[400, pad.width]} sizes="(max-width: 800px) 100vw, 540px" formats={['avif', 'webp']} class="duo__img" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .duo { display: grid; gap: var(--space-l); align-items: center; grid-template-columns: 1fr 1fr; }
+  .duo :global(.duo__img) { width: 100%; max-height: 36rem; object-fit: cover; border-radius: var(--radius-s); }
+  @media (max-width: 800px) { .duo { grid-template-columns: 1fr; } }
+</style>
