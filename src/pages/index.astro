@@ -37,10 +37,9 @@ const galerij = [
 
 const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order);
 const url = (slug: string) => `/diensten/${slug}/`;
-// noindex op deze pagina blijft staan tot de site live gaat.
 ---
 
-<BaseLayout noindex>
+<BaseLayout>
   <section class="hero">
     <div class="hero__slides" aria-hidden="true">
       <Picture src={hero1} alt="" widths={[640, 1024, hero1.width]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="hero__img" />

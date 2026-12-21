@@ -7,8 +7,6 @@ export const site = {
   url: 'https://webroprojects.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://webro-projects.nick-c6f.workers.dev',
-  /** false zolang de site niet live staat: de automatische klikronde test dan previewUrl. Bij het live zetten weghalen. */
-  live: false,
   name: 'WEBRO Projects',
   /** Zaakvoerder */
   owner: 'Wesley Brouwers',
